@@ -70,7 +70,7 @@ nav{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:2px}
 <h1 class="sr">Eduardo Souza — portfolio</h1>
 <section id="term" aria-label="Command terminal" class="mono" style="flex:1 1 auto;min-width:0;max-width:720px;pointer-events:auto;font-size:15px;display:flex;flex-direction:column;gap:10px">
 <h2 style="margin:0 0 2px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:400;font-size:18px;letter-spacing:0.02em">Terminal</h2>
-<div style="display:flex;border-top:1px solid #F2F3F5;padding-top:14px;justify-content:space-between;align-items:baseline;gap:12px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8C93A1"><span>eduardo@portfolio ~</span><span style="text-transform:none;letter-spacing:0.04em">↑ for history</span></div>
+<div style="display:flex;border-top:1px solid #F2F3F5;padding-top:14px;justify-content:space-between;align-items:baseline;gap:12px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8C93A1"><span>eduardo@portfolio ~ · João Pessoa <span id="clock" style="color:#C3C7D0"></span></span><span style="text-transform:none;letter-spacing:0.04em">↑ for history</span></div>
 <div id="out" aria-live="polite" style="min-height:200px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;line-height:1.6"></div>
 <div class="cmdrow" style="display:flex;align-items:center;gap:8px;border-bottom:1px solid #F2F3F5">
 <label for="cmd" style="color:#8DB0FF;font-size:15px">→</label>
@@ -268,6 +268,10 @@ document.querySelectorAll('button.tabbtn').forEach((b) => {
 window.addEventListener('hashchange', () => app.setState({ tab: location.hash.slice(1) || 'home' }));
 app.state.tab = location.hash.slice(1) || 'home';
 render();
+
+const clockEl = $('clock');
+const tick = () => { try { clockEl.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Fortaleza', hour12: false }); } catch (e) {} };
+tick(); setInterval(tick, 1000);
 
 /* particle mountain */
 (function () {
