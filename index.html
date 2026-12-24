@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Souza — Portfolio</title>
+<meta name="description" content="Eduardo Souza, Computer Engineering student at UFPB, Brazil. Algorithms, data compression, agentic engineering, security and competitive programming.">
+<meta property="og:title" content="Eduardo Souza — Portfolio">
+<meta property="og:description" content="Algorithms, data compression, agentic engineering, security and competitive programming.">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' fill='%230A0B0F'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23F2F3F5'/%3E%3Crect x='11' y='2' width='5' height='5' fill='%23F2F3F5'/%3E%3Crect x='2' y='11' width='5' height='5' fill='%23F2F3F5'/%3E%3Crect x='11' y='11' width='5' height='5' fill='%233B6FE0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0A0B0F;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0.02em}
+a{color:#F2F3F5;text-decoration:none}a:hover{color:#8DB0FF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 64px;pointer-events:none;min-height:100vh}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;border-bottom:1px solid #252A35;pointer-events:auto}
+nav{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:0;border:1px solid #2A2F3A;background:#0F1218;color:#B8BDC8;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.tab:hover{border-color:#F2F3F5}
+.tab[aria-selected="true"]{border-color:#3558B8;background:#1E3A8A;color:#FFFFFF}
+.tabbtn{cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tabbtn:hover{border-color:#F2F3F5 !important}
+.pbtn{cursor:pointer;transition:background .15s;display:flex;gap:20px;align-items:baseline;min-height:64px;padding:16px 12px;border:none;border-bottom:1px solid #252A35;background:transparent;color:#C3C7D0;text-align:left;font-family:Inter,sans-serif;width:100%}
+.pbtn:hover{background:#161B26}
+.pbtn[aria-pressed="true"]{background:#161B26;color:#F2F3F5;border-bottom-color:#F2F3F5}
+.pbtn .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:#7A8190;width:28px;flex:none}
+.pbtn[aria-pressed="true"] .n{color:#8DB0FF}
+.pbtn .t{font-size:18px;font-weight:300;display:block}
+.pbtn[aria-pressed="true"] .t{font-weight:400}
+.pbtn .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7A8190;letter-spacing:0.06em;text-transform:uppercase;display:block}
+.panel{animation:rise .4s ease both}
+.panel[hidden]{display:none !important}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.cmdrow:focus-within{border-bottom-color:#8DB0FF !important;box-shadow:0 1px 0 #8DB0FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.chip{min-height:36px;padding:0 12px;border-radius:0;border:1px solid #2A2F3A;background:#0F1218;color:#B8BDC8;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer}
+.chip:hover{border-color:#F2F3F5}
+#out div{white-space:pre-wrap}
+@media (prefers-reduced-motion: reduce){.panel{animation:none}}
+@media (max-width:600px){#term{font-size:13.5px !important}#cmd{font-size:14px !important}#out{min-height:160px !important;max-height:300px !important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="#F2F3F5"></rect><rect x="11" y="2" width="5" height="5" fill="#F2F3F5"></rect><rect x="2" y="11" width="5" height="5" fill="#F2F3F5"></rect><rect x="11" y="11" width="5" height="5" fill="#3B6FE0"></rect></svg>
+<span style="font-size:17px;letter-spacing:0.01em">eduardo</span>
+</div>
+<nav aria-label="Sections" role="tablist">
+<button class="tab" role="tab" data-tab="home">Home</button>
+<button class="tab" role="tab" data-tab="projects">Projects</button>
+<button class="tab" role="tab" data-tab="oss">Open source</button>
+<button class="tab" role="tab" data-tab="acad">Academic</button>
+<button class="tab" role="tab" data-tab="cp">Competitive</button>
+<button class="tab" role="tab" data-tab="contact">Contact</button>
+</nav>
+</header>
+
+<main>
+<section class="panel" data-panel="home" style="display:flex;padding-top:64px">
+<h1 class="sr">Eduardo Souza — portfolio</h1>
+<section id="term" aria-label="Command terminal" class="mono" style="flex:1 1 auto;min-width:0;max-width:720px;pointer-events:auto;font-size:15px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0 0 2px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:400;font-size:18px;letter-spacing:0.02em">Terminal</h2>
+<div style="display:flex;border-top:1px solid #F2F3F5;padding-top:14px;justify-content:space-between;align-items:baseline;gap:12px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#8C93A1"><span>eduardo@portfolio ~</span><span style="text-transform:none;letter-spacing:0.04em">↑ for history</span></div>
+<div id="out" aria-live="polite" style="min-height:200px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;line-height:1.6"></div>
+<div class="cmdrow" style="display:flex;align-items:center;gap:8px;border-bottom:1px solid #F2F3F5">
+<label for="cmd" style="color:#8DB0FF;font-size:15px">→</label>
+<input id="cmd" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. help" style="flex:1;min-width:0;min-height:44px;background:transparent;border:none;outline:none;color:#F2F3F5;caret-color:#8DB0FF;font-family:'JetBrains Mono',monospace;font-size:15px">
+</div>
+<div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</section>
+</section>
+
+<section class="panel" data-panel="projects" hidden style="padding-top:48px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 style="margin:0;font-weight:300;font-size:clamp(32px,4vw,50px);letter-spacing:-0.025em">Projects</h2>
+<span class="mono" style="font-size:12px;color:#8C93A1;letter-spacing:0.08em;text-transform:uppercase">Select a project</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;pointer-events:auto">
+<div id="plist" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;border-top:1px solid #F2F3F5"></div>
+<article style="flex:1.4 1 420px;min-width:0;border:1px solid #252A35;border-radius:6px;padding:30px;background:#12151C;display:flex;flex-direction:column;gap:20px">
+<span id="d-kind" class="mono" style="font-size:12px;color:#A9AEB9;letter-spacing:0.1em;text-transform:uppercase"></span>
+<h3 id="d-title" style="margin:0;font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-0.02em"></h3>
+<p id="d-desc" style="margin:0;font-size:16px;color:#C3C7D0"></p>
+<div style="padding:16px 20px;border:1px solid #F2F3F5;background:#101A33"><span class="mono" style="font-size:11px;color:#8DB0FF;letter-spacing:0.08em;text-transform:uppercase">Technical highlight</span><p id="d-hl" style="margin:6px 0 0;font-size:15px"></p></div>
+<div id="d-tags" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<a id="d-url" href="#" target="_blank" rel="noopener" class="mono" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid #F2F3F5">View on GitHub ↗</a>
+</article>
+</div>
+</section>
+
+<section class="panel" data-panel="oss" hidden style="padding-top:48px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 style="margin:0;font-weight:300;font-size:clamp(32px,4vw,50px);letter-spacing:-0.025em">Open source</h2>
+<span class="mono" style="font-size:12px;color:#8C93A1;letter-spacing:0.08em;text-transform:uppercase">Merged contributions · 2026</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;pointer-events:auto">
+<div style="border:1px solid #252A35;border-radius:6px;padding:30px;background:#12151C;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="font-size:11px;color:#8DB0FF;letter-spacing:0.1em;text-transform:uppercase">Scientific Python · 2 PRs</span>
+<h3 style="margin:0;font-weight:300;font-size:30px;letter-spacing:-0.02em">movement</h3>
+<p style="margin:0;color:#C3C7D0">Animal-motion analysis library from UCL’s Neuroinformatics Unit. Added <span class="mono" style="font-size:13px">poses_to_bboxes()</span> to the transforms module, with its unit tests (#757), and sample-data verification snippets to the docs (#759). Also wrote a GSoC 2026 proposal on collective-behaviour metrics.</p>
+</div>
+<div style="border:1px solid #252A35;border-radius:6px;padding:30px;background:#12151C;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="font-size:11px;color:#8DB0FF;letter-spacing:0.1em;text-transform:uppercase">Rust · 1 PR</span>
+<h3 style="margin:0;font-weight:300;font-size:30px;letter-spacing:-0.02em">Braidpool</h3>
+<p style="margin:0;color:#C3C7D0">Decentralized mining-pool node. Wrote 14 unit tests for the committed_metadata module, with test fixtures (#383).</p>
+</div>
+<div style="border:1px solid #252A35;border-radius:6px;padding:30px;background:#12151C;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="font-size:11px;color:#8DB0FF;letter-spacing:0.1em;text-transform:uppercase">Rust · 2 commits</span>
+<h3 style="margin:0;font-weight:300;font-size:30px;letter-spacing:-0.02em">Floresta</h3>
+<p style="margin:0;color:#C3C7D0">Lightweight node implementation. Added the project’s SECURITY.md and fixed test-directory cleanup in the test runner.</p>
+</div>
+</div>
+</section>
+
+<section class="panel" data-panel="acad" hidden style="padding-top:48px;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-weight:300;font-size:clamp(32px,4vw,50px);letter-spacing:-0.025em">Academic &amp; experience</h2>
+<div style="display:flex;flex-direction:column;border-top:1px solid #F2F3F5;background:#0A0B0F;pointer-events:auto">
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-bottom:1px solid #252A35"><span class="mono" style="width:130px;font-size:12px;color:#8DB0FF;text-transform:uppercase;letter-spacing:0.08em">01 · Current</span><div style="flex:1;min-width:240px"><div style="font-size:20px">Research fellow — ODE, Extension Data Observatory</div><div style="color:#C3C7D0">Python tools and metrics for managing UFPB’s university extension programs: scraping the SIGAA academic system, data analysis, and a local LLM assistant (Ollama + DuckDB) to query the data.</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-bottom:1px solid #252A35"><span class="mono" style="width:130px;font-size:12px;color:#A9AEB9;text-transform:uppercase;letter-spacing:0.08em">02 · ENEX</span><div style="flex:1;min-width:240px"><div style="font-size:20px">2 published abstracts · ODE presentation</div><div style="color:#C3C7D0">One as lead author and one as co-author at UFPB’s Extension Meeting; the talk led other university centers to reach out.</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-bottom:1px solid #252A35"><span class="mono" style="width:130px;font-size:12px;color:#A9AEB9;text-transform:uppercase;letter-spacing:0.08em">03 · Degree</span><div style="flex:1;min-width:240px"><div style="font-size:20px">B.Eng. Computer Engineering — UFPB</div><div style="color:#C3C7D0">Focus on information theory, networks, optimization and systems.</div></div></div>
+</div>
+</section>
+
+<section class="panel" data-panel="cp" hidden style="padding-top:48px;display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-weight:300;font-size:clamp(32px,4vw,50px);letter-spacing:-0.025em">Competitive programming</h2>
+<p style="margin:0;font-size:17px;color:#C3C7D0">Active on Codeforces and LeetCode, member of a competitive-programming study group, and PACODE contestant. All of it rests on a strong mathematical foundation, the same one behind my bronze medal at the Elon Lages Lima Math Competition.</p>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;pointer-events:auto"><a href="https://codeforces.com/profile/edu92337" style="min-height:44px;display:inline-flex;align-items:center">Codeforces ↗</a><a href="https://leetcode.com/u/edu92337/" style="min-height:44px;display:inline-flex;align-items:center">LeetCode ↗</a><a href="https://github.com/Edu92337/CodeForces" style="min-height:44px;display:inline-flex;align-items:center">Solutions ↗</a></div>
+</div>
+<div class="mono" style="flex:1 1 380px;min-width:0;border:1px solid #252A35;border-radius:6px;background:#12151C;padding:8px 30px;font-size:13px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:18px 0;border-bottom:1px solid #252A35"><span style="color:#8DB0FF">Bronze medal</span><span style="color:#C3C7D0">Elon Lages Lima Math Competition</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:18px 0;border-bottom:1px solid #252A35"><span style="color:#8DB0FF">Silver medal</span><span style="color:#C3C7D0">Paraíba Informatics Olympiad 2026</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:18px 0;border-bottom:1px solid #252A35"><span>Honorable mention</span><span style="color:#C3C7D0">Paraíba Informatics Olympiad 2025</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:18px 0;border-bottom:1px solid #252A35"><span>Passed stage 1</span><span style="color:#C3C7D0">Summer of Bitcoin 2026</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:18px 0"><span>400+ problems</span><span style="color:#C3C7D0">solved in C++ and Python</span></div>
+</div>
+</section>
+
+<section class="panel" data-panel="contact" hidden style="padding-top:80px;display:flex;flex-direction:column;gap:28px;align-items:flex-start;max-width:720px">
+<h2 style="margin:0;font-weight:300;font-size:clamp(44px,7vw,88px);letter-spacing:-0.035em;line-height:1">Let’s connect</h2>
+<p style="margin:0;font-size:17px;color:#C3C7D0;max-width:560px">Open to internships and research positions, with a focus on low-level development, security, agentic engineering and simulations.</p>
+<div style="display:flex;flex-direction:column;gap:6px;pointer-events:auto">
+<a href="mailto:eduz92337@gmail.com" style="font-weight:300;font-size:clamp(20px,2.6vw,30px);border-bottom:1px solid #F2F3F5;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start">eduz92337@gmail.com</a>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase"><a href="https://github.com/Edu92337" style="min-height:44px;display:inline-flex;align-items:center;color:#A9AEB9">GitHub ↗</a><a href="https://www.linkedin.com/in/eduardo-augusto-almeida-lira-de-souza-73a53a332/" style="min-height:44px;display:inline-flex;align-items:center;color:#A9AEB9">LinkedIn ↗</a><a href="https://codeforces.com/profile/edu92337" style="min-height:44px;display:inline-flex;align-items:center;color:#A9AEB9">Codeforces ↗</a></div>
+</div>
+<span class="mono" style="font-size:12px;color:#8C93A1">João Pessoa, Brazil · C · C++ · Python · Rust (learning)</span>
+</section>
+</main>
+</div>
+
+<script>
+const P = [
+      { kind: 'Agentic AI · security', title: 'Agentic Buy — AI shopping agent', desc: 'A chat agent that searches, compares and buys across online stores, paying with a single-use virtual card. The agent never sees card data, only vault:// references. Prototype with mock payments: Next.js 16 front end and a Python/FastAPI back end streaming agent events over SSE.', hl: 'Security-first agent design: store pages are read only by a quarantined, tool-less LLM that returns validated JSON (dual-LLM pattern); money moves only after a passkey-signed approval checked by a deterministic policy engine. A hostile red-team store tests 15+ attacks, including hidden-text and image prompt injection, card exfiltration, price switching and memory poisoning.', tags: ['Python · FastAPI', 'Next.js 16', 'Claude API', 'Prompt-injection defense', 'Threat modeling'], url: 'https://github.com/Edu92337/Agentic_Buy' },
+      { kind: 'Information theory · AI', title: 'AI vs. Human Code Classifier (PPM-C)', desc: 'Tells whether source code was written by an AI or a person using only information theory: two PPM models, one trained per class, with compressed length as the classification signal. No embeddings, no neural networks.', hl: 'Decision threshold calibrated with Youden’s J on a held-out validation split, with no leakage between training, calibration and test. Evaluated on HumanVsAI, CodeMirage and AIGCodeSet.', tags: ['C++17', 'PPM-C', 'Arithmetic coding', 'C · C++ · Java · Python'], url: 'https://github.com/Edu92337/AI_vs_Human_Code_Classifier_PPM-C' },
+      { kind: 'Data compression', title: 'Adaptive PPM-C Compressor', desc: 'Lossless compressor built from scratch: a context trie with symbol exclusion and a 32-bit integer arithmetic coder handling the E1, E2 and E3 renormalization cases.', hl: 'Tracks average code length and, when it degrades, prunes the context tree with frequency aging or resets it. Benchmarked on the Silesia corpus against bzip2.', tags: ['C++', 'Trie', '32-bit arithmetic coder', 'Silesia'], url: 'https://github.com/Edu92337/Adaptive_PPM-c_compressor_with_arithmetic_encoding' },
+      { kind: 'Optimization', title: 'Iterated Local Search for TSP / MLP', desc: 'Metaheuristic for routing problems, run on TSPLIB instances with up to thousands of cities.', hl: 'Subsequence concatenation evaluates swap, 2-opt and or-opt moves in O(1).', tags: ['C++', 'Operations research', 'TSPLIB'], url: 'https://github.com/Edu92337/kit-opt' },
+      { kind: 'Robotics · simulation', title: 'LIDAR Navigation Simulator', desc: 'A virtual robot that navigates a procedurally generated map using a 10-beam LIDAR sensor and reactive decision-making.', hl: '“Go to gap” algorithm with realistic acceleration and inertia.', tags: ['Python', 'Pygame'], url: 'https://github.com/Edu92337/lidar-simulation' },
+      { kind: 'Computational physics', title: 'Orbits with Verlet Integration', desc: 'Orbital-mechanics and N-body gravitational simulations.', hl: 'Verlet integration, which conserves energy far better than explicit Euler.', tags: ['Python', 'Numerical methods'], url: 'https://github.com/Edu92337/Orbit-Simulation-Verlet-Method' },
+      { kind: 'Evolutionary algorithms', title: 'Image Reconstruction with a Genetic Algorithm', desc: 'Approximates a target image with a grid of colored cells, evolving a population of candidates over generations.', hl: 'Squared-color-error fitness, roulette-wheel selection, uniform crossover, guided mutation and elitism.', tags: ['Python', 'Genetic algorithms'], url: 'https://github.com/Edu92337/image_reconstruction_genetic_algorithm' }
+];
+const TABS = ['home', 'projects', 'oss', 'acad', 'cp', 'contact'];
+const app = {
+  state: { tab: 'home', proj: 0, cmdValue: '', lines: [{ k: 'in', t: 'whoami' }, { k: 'out', t: 'Hi, I’m Eduardo, a Computer Engineering student at UFPB, in Brazil.\n\nI love algorithms: figuring out why they work and building them. That curiosity took me to data compression and optimization, to blockchain and to competitive programming. Lately I’ve been diving into agentic engineering, building AI agents that are useful and safe, which ties into another big interest of mine: security.' }, { k: 'out', t: ' ' }, { k: 'out', t: 'Type help, or tap a command below.' }], hist: [], hi: -1 },
+  _P: P,
+  setState(o) { Object.assign(this.state, o); render(); },
+  runCmd(raw) {
+    const cmd = (raw || '').trim();
+    const add = [];
+    const out = (t) => add.push({ k: 'out', t: t });
+    const err = (t) => add.push({ k: 'err', t: t });
+    const next = {};
+    if (cmd) add.push({ k: 'in', t: cmd });
+    const P = this._P || [];
+    const [head, ...rest] = cmd.toLowerCase().split(/\s+/);
+    const arg = rest.join(' ');
+    const go = (tab, msg) => { next.tab = tab; out(msg); };
+    if (!cmd) {}
+    else if (head === 'help') out('whoami           who I am\nprojects | ls    list projects\nopen <n|name>    open a project page\noss              open-source work\nacademic         research & degree\ncompetitive      contests & medals\ncontact          email and links\ncd <section>     go to a tab (projects, oss, academic, competitive, contact)\nclear            clear the screen');
+    else if (head === 'whoami') out('Hi, I’m Eduardo, a Computer Engineering student at UFPB, in Brazil.\n\nI love algorithms: figuring out why they work and building them. That curiosity took me to data compression and optimization, to blockchain and to competitive programming. Lately I’ve been diving into agentic engineering, building AI agents that are useful and safe, which ties into another big interest of mine: security.');
+    else if (head === 'projects' || head === 'ls') out(P.map((p, i) => '0' + (i + 1) + '  ' + p.title).join('\n') + '\n\nType open 1 for details.');
+    else if (head === 'cd') {
+      const map = { projects: 'projects', oss: 'oss', 'open-source': 'oss', academic: 'acad', competitive: 'cp', contact: 'contact', home: 'home', '~': 'home' };
+      if (map[arg]) { next.tab = map[arg]; out('cd ' + arg); } else err('cd: no such section: ' + (arg || '(empty)'));
+    }
+    else if (head === 'open' || head === 'cat') {
+      if (!arg) err('usage: open <number or name>');
+      else {
+        let i = parseInt(arg, 10) - 1;
+        if (isNaN(i)) i = P.findIndex((p) => (p.title + ' ' + p.url).toLowerCase().replace(/[^a-z0-9]+/g, '').indexOf(arg.replace(/[^a-z0-9]+/g, '')) >= 0);
+        if (i >= 0 && i < P.length) { next.tab = 'projects'; next.proj = i; out('Opening ' + P[i].title + '…\n' + P[i].url); }
+        else err('open: no project matches "' + arg + '". Type projects to list them.');
+      }
+    }
+    else if (head === 'oss' || head === 'opensource') out('movement   poses_to_bboxes() + tests (#757), docs snippets (#759)\nBraidpool  14 unit tests for committed_metadata (#383)\nFloresta   SECURITY.md, test-runner cleanup fix');
+    else if (head === 'academic' || head === 'research') out('ODE   research fellow: Python tools, SIGAA scraping, local LLM assistant\nENEX  2 published abstracts (lead author + co-author)\nUFPB  B.Eng. Computer Engineering');
+    else if (head === 'competitive' || head === 'cp') out('Silver             Paraíba Informatics Olympiad 2026\nHonorable mention  Paraíba Informatics Olympiad 2025\nBronze             Elon Lages Lima Math Competition\n400+ problems on Codeforces and LeetCode');
+    else if (head === 'contact' || head === 'email') out('Open to internships and research.\n\nemail     eduz92337@gmail.com\ngithub    github.com/Edu92337\nlinkedin  linkedin.com/in/eduardo-augusto-almeida-lira-de-souza-73a53a332');
+    else if (head === 'github') out('https://github.com/Edu92337');
+    else if (head === 'linkedin') out('https://www.linkedin.com/in/eduardo-augusto-almeida-lira-de-souza-73a53a332/');
+    else if (head === 'sudo') { if (arg.indexOf('hire') === 0) go('contact', '[sudo] access granted. Opening contact…'); else err('sudo: nice try.'); }
+    else if (head === 'clear') { this.setState({ lines: [], cmdValue: '', hi: -1 }); return; }
+    else err('command not found: ' + head + '. Type help.');
+    const hist = cmd ? this.state.hist.concat([cmd]).slice(-30) : this.state.hist;
+    this.setState(Object.assign({ lines: this.state.lines.concat(add).slice(-80), cmdValue: '', hist: hist, hi: -1 }, next));
+  }
+};
+
+const _run = app.runCmd;
+app.runCmd = function (r) { this._ran = true; _run.call(this, r); };
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const out = $('out'), input = $('cmd');
+
+function render() {
+  const s = app.state;
+  if (!TABS.includes(s.tab)) s.tab = 'home';
+  document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === s.tab)));
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== s.tab; });
+  const want = s.tab === 'home' ? '' : '#' + s.tab;
+  if (location.hash !== want) history.replaceState(null, '', want || location.pathname);
+  $('plist').innerHTML = P.map((p, i) => '<button class="pbtn" aria-pressed="' + (i === s.proj) + '" data-i="' + i + '"><span class="n">0' + (i + 1) + '</span><span><span class="t">' + esc(p.title) + '</span><span class="k">' + esc(p.kind) + '</span></span></button>').join('');
+  const c = P[s.proj];
+  $('d-kind').textContent = '0' + (s.proj + 1) + ' — ' + c.kind;
+  $('d-title').textContent = c.title;
+  $('d-desc').textContent = c.desc;
+  $('d-hl').textContent = c.hl;
+  $('d-tags').innerHTML = c.tags.map((t) => '<span class="mono" style="font-size:12px;padding:6px 10px;border:1px solid #252A35;color:#C3C7D0">' + esc(t) + '</span>').join('');
+  $('d-url').href = c.url;
+  out.innerHTML = s.lines.map((l) => l.k === 'in'
+    ? '<div style="color:#F2F3F5"><span style="color:#8DB0FF">→ </span>' + esc(l.t) + '</div>'
+    : '<div style="color:' + (l.k === 'err' ? '#FF9B8A' : '#A9AEB9') + ';padding-left:18px">' + esc(l.t) + '</div>').join('');
+  if (app._ran) out.scrollTop = out.scrollHeight;
+  if (input.value !== s.cmdValue) input.value = s.cmdValue;
+}
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => app.setState({ tab: b.dataset.tab })));
+$('plist').addEventListener('click', (e) => { const b = e.target.closest('.pbtn'); if (b) app.setState({ proj: +b.dataset.i }); });
+input.addEventListener('input', () => { app.state.cmdValue = input.value; });
+input.addEventListener('keydown', (e) => {
+  const s = app.state;
+  if (e.key === 'Enter') { e.preventDefault(); app.runCmd(input.value); }
+  else if (e.key === 'Escape') { input.blur(); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    if (!s.hist.length) return;
+    e.preventDefault();
+    let i = s.hi < 0 ? s.hist.length : s.hi;
+    i = e.key === 'ArrowUp' ? Math.max(0, i - 1) : i + 1;
+    if (i >= s.hist.length) app.setState({ hi: -1, cmdValue: '' }); else app.setState({ hi: i, cmdValue: s.hist[i] });
+  }
+});
+$('chips').innerHTML = ['help', 'projects', 'open agentic', 'oss', 'competitive', 'contact', 'sudo hire eduardo'].map((c) => '<button class="chip">' + c + '</button>').join('');
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) app.runCmd(b.textContent); });
+document.querySelectorAll('button.tabbtn').forEach((b) => {
+  const t = b.textContent.toLowerCase();
+  if (t.includes('project')) b.addEventListener('click', () => app.setState({ tab: 'projects' }));
+  if (t.includes('contact')) b.addEventListener('click', () => app.setState({ tab: 'contact' }));
+});
+window.addEventListener('hashchange', () => app.setState({ tab: location.hash.slice(1) || 'home' }));
+app.state.tab = location.hash.slice(1) || 'home';
+render();
+
+/* particle mountain */
+(function () {
+  const canvas = $('sky'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let W = 0, H = 0, parts = [], raf = 0;
+  const LAYERS = 10, mouse = { x: -9999, y: -9999, on: false };
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const g = (u, c, w) => Math.exp(-((u - c) / w) * ((u - c) / w));
+  const ridge = (u, narrow) => {
+    const s = narrow ? 0.62 : 0.74;
+    return 0.42 * g(u, s, 0.11) + 0.26 * g(u, s + 0.14, 0.07) + 0.2 * g(u, s - 0.2, 0.12) + 0.035 * g(u, 0.2, 0.14) + 0.018 * Math.sin(u * 47) + 0.011 * Math.sin(u * 113 + 1.3) + 0.02;
+  };
+  function seed() {
+    parts = [];
+    const narrow = W < 760, R = Math.min(H, 900), base = H - 8, peak = R * (narrow ? 0.32 : 0.56);
+    let hmax = 0;
+    for (let i = 0; i <= 400; i++) hmax = Math.max(hmax, ridge(i / 400, narrow));
+    for (let k = 0; k < LAYERS; k++) {
+      const sc = 1 - k / LAYERS, yAt = (x) => base - peak * sc * ridge(x / W, narrow) / hmax, step = 9 + k * 0.6;
+      let x = (k * 3.7) % step, n = 0;
+      while (x < W) {
+        const y = yAt(x), y2 = yAt(x + 2);
+        parts.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, ang: Math.atan2(y2 - y, 2), dash: n % 3 !== 2, layer: k, a: 0.9 - k * 0.06 });
+        x += Math.max(3, step / Math.sqrt(1 + Math.pow((y2 - y) / 2, 2))); n++;
+      }
+    }
+    for (let i = 0; i < Math.round(W * R / 7000); i++) {
+      const x = Math.random() * W, top = base - peak * ridge(x / W, narrow) / hmax, y = top + Math.random() * Math.max(0, base - top);
+      parts.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, ang: 0, dash: Math.random() < 0.3, layer: LAYERS, a: 0.3 });
+    }
+    for (let i = 0; i < Math.round(W * R / 9000); i++) {
+      const x = Math.random() * W, y = Math.random() * (H - R * 0.45);
+      parts.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, ang: Math.random() * 3.14, dash: Math.random() < 0.5, layer: -1, a: 0.25 + Math.random() * 0.25, drift: (Math.random() - 0.5) * 0.4 });
+    }
+    for (let i = 0; i < Math.round(W * R / 16000); i++) {
+      const sx = 0.35 + Math.random() * 1.1;
+      parts.push({ x: Math.random() * W, y: Math.random() * R * 0.92, vx: sx, vy: 0, sx, ang: 0, t: Math.random() * 6.28, ph: Math.random() * 6.28, dash: Math.random() < 0.75, layer: -2, a: 0.45 + Math.random() * 0.4 });
+    }
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed(); draw(0, false);
+  }
+  function draw(t, move) {
+    ctx.clearRect(0, 0, W, H);
+    const RAD = 120, RAD2 = RAD * RAD;
+    if (move) for (const p of parts) {
+      if (p.layer === -2) {
+        p.t += 0.012; p.vx += (p.sx - p.vx) * 0.02; p.vy += (Math.sin(p.t + p.ph) * 0.4 - p.vy) * 0.03;
+        if (mouse.on) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy; if (d2 < RAD2 && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / RAD) * 0.9; p.vx += dx / d * f; p.vy += dy / d * f; } }
+        p.x += p.vx; p.y += p.vy; p.ang = Math.atan2(p.vy, p.vx);
+        if (p.x > W + 10) { p.x = -10; p.y = Math.random() * Math.min(H, 900) * 0.92; } else if (p.x < -10) p.x = W + 10;
+        if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+        continue;
+      }
+      let hx = p.hx, hy = p.hy;
+      if (p.layer >= 0) hy += Math.sin(t * 0.0009 + p.hx * 0.012 + p.layer * 0.6) * 1.1;
+      else { p.hx += p.drift; if (p.hx < 0) p.hx += W; if (p.hx > W) p.hx -= W; hx = p.hx; }
+      if (mouse.on) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy; if (d2 < RAD2 && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / RAD) * 1.6; p.vx += dx / d * f; p.vy += dy / d * f; } }
+      p.vx += (hx - p.x) * 0.03; p.vy += (hy - p.y) * 0.03; p.vx *= 0.86; p.vy *= 0.86;
+      if (Math.abs(hx - p.x) > W / 2) p.x = hx;
+      p.x += p.vx; p.y += p.vy;
+    }
+    ctx.lineWidth = 1.2;
+    let last = -1;
+    for (const p of parts) {
+      const key = Math.round(Math.max(0.12, Math.min(1, p.a)) * 20);
+      if (key !== last) { ctx.strokeStyle = 'rgba(225,230,242,' + (key / 20) + ')'; ctx.fillStyle = ctx.strokeStyle; last = key; }
+      if (p.dash) {
+        const fr = p.layer === -2, len = fr ? 5 : 3, an = fr ? p.ang : p.ang + p.vx * 0.15, c = Math.cos(an) * len, s = Math.sin(an) * len;
+        ctx.beginPath(); ctx.moveTo(p.x - c, p.y - s); ctx.lineTo(p.x + c, p.y + s); ctx.stroke();
+      } else ctx.fillRect(p.x - 0.9, p.y - 0.9, 1.8, 1.8);
+    }
+  }
+  const loop = (t) => { draw(t, true); raf = requestAnimationFrame(loop); };
+  function run() { cancelAnimationFrame(raf); raf = 0; if (mq.matches) draw(0, false); else raf = requestAnimationFrame(loop); }
+  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; });
+  document.addEventListener('pointerleave', () => { mouse.on = false; });
+  window.addEventListener('pointerdown', (e) => {
+    if (mq.matches || (e.target.closest && e.target.closest('button,a,input'))) return;
+    for (const p of parts) { const dx = p.x - e.clientX, dy = p.y - e.clientY, d = Math.sqrt(dx * dx + dy * dy); if (d < 240 && d > 0.01) { const f = (1 - d / 240) * 14; p.vx += dx / d * f; p.vy += dy / d * f; } }
+  });
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  if (mq.addEventListener) mq.addEventListener('change', run);
+  resize(); run();
+})();
+</script>
+</body>
+</html>
